@@ -36,7 +36,9 @@ constexpr auto kDeviceWarmupDuration = std::chrono::milliseconds(300);
 // Close the output stream once no system sound has played for this long. An open
 // engine keeps a playback stream running in the sound server, so the codec, the
 // sound server and this process keep processing silence while the device idles.
-constexpr auto kIdleCloseAfter = std::chrono::seconds(10);
+// Keep this below cz-power-idle's 5s idle freeze delay so APPLaunch closes its
+// own miniaudio stream before SIGSTOP instead of stranding a 375 Hz null sink.
+constexpr auto kIdleCloseAfter = std::chrono::seconds(3);
 
 std::string resolve_asset(const std::string &name)
 {
